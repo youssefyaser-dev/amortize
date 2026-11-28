@@ -1,0 +1,18 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { payment, schedule, summary, yearly, money, duration } from '../src/loan.js';
+const close = (a, b, e = 0.01) => assert.ok(Math.abs(a - b) < e, `${a} vs ${b}`);
+test('classic payment', () => close(payment(200000, 6, 360), 1199.10));
+test('zero rate', () => close(payment(12000, 0, 12), 1000));
+test('bad months', () => assert.throws(() => payment(1, 5, 0)));
+test('schedule length', () => assert.equal(schedule(200000, 6, 360).length, 360));
+test('ends at zero', () => close(schedule(200000, 6, 360).at(-1).balance, 0));
+test('first row split', () => { const r = schedule(200000, 6, 360)[0]; close(r.interest, 1000); close(r.principal, 199.10); });
+test('principal sums to loan', () => close(schedule(50000, 4.5, 120).reduce((s, r) => s + r.principal, 0), 50000));
+test('extra shortens', () => assert.ok(schedule(200000, 6, 360, 200).length < 360));
+test('summary base', () => { const s = summary(200000, 6, 360); close(s.totalInterest, 231676, 5); assert.equal(s.savedMonths, 0); close(s.savedInterest, 0, 0.001); });
+test('summary extra saves', () => { const s = summary(200000, 6, 360, 300); assert.ok(s.savedInterest > 50000); assert.ok(s.savedMonths > 60); });
+test('total paid', () => { const s = summary(10000, 5, 24); close(s.totalPaid, 10000 + s.totalInterest); });
+test('yearly', () => { const y = yearly(schedule(100000, 5, 36)); assert.equal(y.length, 3); close(y[2].balance, 0); });
+test('zero rate schedule', () => { const s = schedule(1200, 0, 12); close(s[0].interest, 0); close(s[0].principal, 100); });
+test('money', () => assert.equal(money(1234.5), '$1,234.50'));
+test('duration', () => { assert.equal(duration(30), '2 yr 6 mo'); assert.equal(duration(24), '2 yr'); assert.equal(duration(5), '5 mo'); });

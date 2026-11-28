@@ -1,0 +1,1 @@
+{ "name": "amortize", "version": "1.0.0", "description": "Loan payment and payoff calculator with extra payments, a balance chart and interest saved.", "type": "module", "scripts": { "test": "node --test", "start": "python3 -m http.server 8828" }, "license": "MIT" }

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>amortize · loan calculator</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="glow" aria-hidden="true"></div>
+<main class="app">
+<header><div class="brand"><span class="coin"></span><div><h1>amortize</h1><p>Loan payments and payoff</p></div></div>
+<button id="theme" aria-label="Toggle theme"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg></button></header>
+<section class="split">
+<form class="card ctl" onsubmit="return false">
+<div class="f"><div class="top"><label for="amt">Loan amount</label><output id="oa"></output></div><input id="amt" type="range" min="5000" max="1000000" step="5000" value="250000"></div>
+<div class="f"><div class="top"><label for="rate">Interest rate</label><output id="or"></output></div><input id="rate" type="range" min="0" max="15" step="0.05" value="6.25"></div>
+<div class="f"><div class="top"><label for="term">Term</label><output id="ot"></output></div><input id="term" type="range" min="12" max="480" step="12" value="300"></div>
+<div class="f"><div class="top"><label for="extra">Extra each month</label><output id="oe"></output></div><input id="extra" type="range" min="0" max="2000" step="25" value="300"></div>
+</form>
+<div class="right">
+<div class="hero card"><small>Monthly payment</small><b id="pmt"></b><span id="note"></span></div>
+<div class="stats"><div class="card"><small>Total interest</small><b id="ti"></b></div><div class="card"><small>Paid off in</small><b id="po"></b></div><div class="card good"><small>Interest saved</small><b id="si"></b></div></div>
+<div class="card chart"><div class="top"><h3>Balance</h3><span class="lg"><i class="a"></i>With extra<i class="b"></i>Without</span></div><svg id="ch" viewBox="0 0 640 200" preserveAspectRatio="none"></svg></div>
+</div></section>
+</main><script type="module" src="app.js"></script></body></html>
